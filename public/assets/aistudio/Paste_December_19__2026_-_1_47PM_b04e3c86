@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MediRecord — EMR/EHR SaaS for Indian Clinics & Hospitals</title>
+<meta name="description" content="ABDM-ready cloud EMR/EHR SaaS for Indian clinics and hospitals. Patient records, e-prescribing, billing and DPDP-compliant data governance." />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#f5f8fb;
+    --card:#ffffff;
+    --ink:#0b1a2b;
+    --muted:#5b7285;
+    --brand:#0d9488;
+    --brand-d:#0f766e;
+    --accent:#0ea5e9;
+    --line:#e3ebf2;
+    --shadow:0 10px 30px rgba(11,26,43,.08);
+    --shadow-lg:0 24px 60px rgba(11,26,43,.14);
+    --radius:16px;
+    --maxw:1160px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+    display:grid;place-items:center;color:#fff;font-weight:900;font-size:1rem;
+    box-shadow:0 6px 16px rgba(13,148,136,.35);
+  }
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{font-size:.92rem;color:var(--muted);font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--brand-d)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 20px;border-radius:11px;font-weight:650;font-size:.92rem;
+    transition:transform .15s, box-shadow .2s, background .2s;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;box-shadow:0 8px 20px rgba(13,148,136,.3)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(13,148,136,.4)}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand-d)}
+  .hamburger{display:none;width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:1.2rem}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 400px at 85% -10%, rgba(14,165,233,.14), transparent 60%),
+      radial-gradient(700px 380px at 5% 0%, rgba(13,148,136,.14), transparent 60%);
+    padding:70px 0 80px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#e6f7f5;color:var(--brand-d);
+    padding:7px 14px;border-radius:999px;font-size:.8rem;font-weight:650;
+    border:1px solid #c9ece8;margin-bottom:20px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+  h1{
+    font-size:clamp(2rem,4.2vw,3.15rem);line-height:1.1;
+    letter-spacing:-.03em;font-weight:800;margin-bottom:18px;
+  }
+  h1 span{background:linear-gradient(120deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:1.06rem;color:var(--muted);max-width:540px;margin-bottom:28px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+  .hero-meta{display:flex;gap:22px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+  .hero-meta b{color:var(--ink);display:block;font-size:1.05rem;letter-spacing:-.02em}
+
+  /* ---------- APP MOCKUP ---------- */
+  .mock{
+    background:#fff;border-radius:18px;border:1px solid var(--line);
+    box-shadow:var(--shadow-lg);overflow:hidden;
+    transform:perspective(1200px) rotateY(-6deg) rotateX(2deg);
+    transition:transform .5s;
+  }
+  .mock:hover{transform:perspective(1200px) rotateY(0) rotateX(0)}
+  .mock-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fbfdff}
+  .mock-bar i{width:10px;height:10px;border-radius:50%;background:#dbe6ee;display:block}
+  .mock-bar i:first-child{background:#ffb4ae}
+  .mock-bar i:nth-child(2){background:#ffdf9e}
+  .mock-bar i:nth-child(3){background:#a9e6c3}
+  .mock-bar span{margin-left:8px;font-size:.72rem;color:#9db1c1;font-weight:600}
+  .mock-body{padding:18px}
+  .mock-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  .stat{background:#f7fbfd;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat small{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .stat b{display:block;font-size:1.35rem;letter-spacing:-.03em;margin-top:4px}
+  .stat b.g{color:var(--brand-d)}
+  .chart{display:flex;align-items:flex-end;gap:7px;height:96px;padding:12px;background:#f7fbfd;border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+  .chart div{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--brand),#7fd8cf);opacity:.85;animation:grow .9s cubic-bezier(.2,.9,.3,1) backwards}
+  @keyframes grow{from{height:0!important;opacity:0}}
+  .mock-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+  .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;color:#fff;flex-shrink:0}
+  .mock-row .info{flex:1;min-width:0}
+  .mock-row .info b{display:block;font-size:.82rem;letter-spacing:-.01em}
+  .mock-row .info small{font-size:.7rem;color:var(--muted)}
+  .tag{font-size:.65rem;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:.03em}
+  .tag.ok{background:#e6f7f5;color:var(--brand-d)}
+  .tag.warn{background:#fff5e0;color:#a5702a}
+
+  /* ---------- TRUST STRIP ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;padding:34px 0}
+  .strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .strip b{display:block;font-size:1.7rem;letter-spacing:-.03em;color:var(--brand-d);font-weight:800}
+  .strip small{font-size:.78rem;color:var(--muted)}
+
+  /* ---------- SECTION ---------- */
+  section{padding:84px 0}
+  .sec-head{max-width:640px;margin:0 auto 52px;text-align:center}
+  .sec-head .eyebrow{font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+  h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.03em;font-weight:800;line-height:1.15;margin-bottom:14px}
+  .sec-head p{color:var(--muted);font-size:1rem}
+
+  /* ---------- FEATURES ---------- */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .feature{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;transition:transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .feature:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c9ece8}
+  .f-icon{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    font-size:1.25rem;margin-bottom:16px;background:#e6f7f5;
+  }
+  .feature h3{font-size:1.02rem;font-weight:750;letter-spacing:-.01em;margin-bottom:8px}
+  .feature p{font-size:.9rem;color:var(--muted)}
+
+  /* ---------- ABDM BAND ---------- */
+  .band{
+    background:linear-gradient(135deg,#0f766e,#0d9488 55%,#0ea5e9);
+    border-radius:22px;padding:52px 44px;color:#fff;
+    display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:center;
+    box-shadow:0 24px 60px rgba(13,148,136,.28);
+  }
+  .band h2{color:#fff;margin-bottom:14px}
+  .band p{color:rgba(255,255,255,.85);font-size:.96rem;margin-bottom:22px}
+  .band ul{list-style:none;display:grid;gap:12px}
+  .band li{display:flex;gap:11px;align-items:flex-start;font-size:.9rem;color:rgba(255,255,255,.94)}
+  .band li::before{content:"✓";font-weight:900;color:#a7f3eb;flex-shrink:0}
+  .band-card{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:22px;backdrop-filter:blur(6px)}
+  .band-card h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;opacity:.8;margin-bottom:14px}
+  .kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.25);font-size:.86rem}
+  .kv:last-child{border-bottom:none}
+  .kv b{font-weight:750}
+
+  /* ---------- DEMO ---------- */
+  .demo-wrap{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .demo-top{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:16px 22px;border-bottom:1px solid var(--line);background:#fbfdff;flex-wrap:wrap;
+  }
+  .demo-top h3{font-size:.95rem;font-weight:750;letter-spacing:-.01em}
+  .demo-top small{color:var(--muted);font-size:.78rem}
+  .demo-grid{display:grid;grid-template-columns:270px 1fr;min-height:430px}
+  .plist{border-right:1px solid var(--line);background:#fbfdff;padding:14px;max-height:520px;overflow-y:auto}
+  .plist-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800;padding:4px 8px 10px}
+  .p-item{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    padding:11px;border-radius:12px;border:1px solid transparent;
+    margin-bottom:6px;transition:background .2s,border-color .2s;
+  }
+  .p-item:hover{background:#eef7f6}
+  .p-item.active{background:#e6f7f5;border-color:#c9ece8}
+  .p-item .info{min-width:0;flex:1}
+  .p-item .info b{display:block;font-size:.85rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-item .info small{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+
+  .pdetail{padding:26px;overflow-y:auto;max-height:520px}
+  .pdetail-head{display:flex;gap:14px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+  .pdetail-head .avatar{width:48px;height:48px;font-size:.95rem}
+  .pdetail-head h4{font-size:1.15rem;letter-spacing:-.02em;font-weight:800}
+  .pdetail-head small{color:var(--muted);font-size:.8rem}
+  .abha{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;color:var(--brand-d);background:#e6f7f5;padding:3px 8px;border-radius:6px;display:inline-block;margin-top:5px}
+
+  .block{margin-bottom:22px}
+  .block-title{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800;margin-bottom:11px}
+  .vitals{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+  .vital{background:#f7fbfd;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+  .vital small{display:block;font-size:.68rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .vital b{font-size:.95rem;letter-spacing:-.01em}
+  .dx{background:#e6f7f5;border-left:3px solid var(--brand);border-radius:0 11px 11px 0;padding:12px 15px;font-size:.9rem;font-weight:650;color:var(--brand-d)}
+  .med{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;font-size:.86rem}
+  .med::before{content:"℞";color:var(--brand);font-weight:800;flex-shrink:0}
+  .note{background:#f7fbfd;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:9px}
+  .note small{display:block;font-size:.7rem;color:var(--muted);font-weight:700;margin-bottom:5px}
+  .note p{font-size:.87rem;color:#2b4157}
+  .note-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .note-form textarea{
+    flex:1;min-width:200px;resize:vertical;min-height:46px;
+    border:1px solid var(--line);border-radius:11px;padding:11px 13px;
+    font:inherit;font-size:.87rem;background:#fff;color:var(--ink);
+  }
+  .note-form textarea:focus{outline:2px solid #b9ece6;border-color:var(--brand)}
+  .note-form button{padding:11px 20px;border-radius:11px;background:var(--brand);color:#fff;font-weight:700;font-size:.87rem;transition:background .2s}
+  .note-form button:hover{background:var(--brand-d)}
+
+  /* ---------- PRICING ---------- */
+  .toggle{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:38px;font-size:.86rem;font-weight:650}
+  .switch{
+    width:52px;height:28px;border-radius:999px;background:#d7e3ec;
+    position:relative;transition:background .25s;flex-shrink:0;
+  }
+  .switch.on{background:var(--brand)}
+  .switch::after{
+    content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;
+    border-radius:50%;background:#fff;transition:transform .25s;
+    box-shadow:0 2px 6px rgba(0,0,0,.18);
+  }
+  .switch.on::after{transform:translateX(24px)}
+  .save{background:#e6f7f5;color:var(--brand-d);padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:800}
+
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+  .plan{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 26px;
+    transition:transform .25s, box-shadow .25s;position:relative;
+  }
+  .plan:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .plan.pop{border:2px solid var(--brand);box-shadow:var(--shadow)}
+  .plan.pop::before{
+    content:"Most popular";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--brand);color:#fff;font-size:.68rem;font-weight:800;
+    padding:5px 14px;border-radius:999px;letter-spacing:.05em;white-space:nowrap;
+  }
+  .plan h3{font-size:1rem;font-weight:750;letter-spacing:-.01em;margin-bottom:5px}
+  .plan .sub{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+  .price{display:flex;align-items:baseline;gap:5px;margin-bottom:4px}
+  .price .amt{font-size:2.1rem;font-weight:800;letter-spacing:-.04em}
+  .price .per{font-size:.8rem;color:var(--muted);font-weight:600}
+  .bill-note{font-size:.74rem;color:var(--muted);margin-bottom:22px}
+  .plan ul{list-style:none;display:grid;gap:11px;margin-bottom:26px}
+  .plan li{display:flex;gap:9px;font-size:.85rem;color:#2b4157;align-items:flex-start}
+  .plan li::before{content:"✓";color:var(--brand);font-weight:900;flex-shrink:0}
+  .plan .btn{width:100%}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+  details{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:0 20px;transition:border-color .2s;
+  }
+  details[open]{border-color:#c9ece8}
+  summary{
+    list-style:none;cursor:pointer;padding:18px 0;font-weight:700;
+    font-size:.95rem;display:flex;justify-content:space-between;gap:16px;
+    align-items:center;letter-spacing:-.01em;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.3rem;color:var(--brand);font-weight:700;transition:transform .2s;flex-shrink:0}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 0 20px;font-size:.9rem;color:var(--muted)}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    text-align:center;background:#fff;border:1px solid var(--line);
+    border-radius:22px;padding:62px 32px;box-shadow:var(--shadow);
+  }
+  .cta h2{margin-bottom:14px}
+  .cta p{color:var(--muted);max-width:520px;margin:0 auto 28px}
+  .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#0b1a2b;color:#93a9bc;padding:56px 0 28px;margin-top:20px}
+  .f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
+  footer .logo{color:#fff;margin-bottom:14px}
+  footer p{font-size:.85rem;max-width:280px}
+  footer h5{color:#fff;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;font-weight:800}
+  footer ul{list-style:none;display:grid;gap:10px}
+  footer a{font-size:.86rem;transition:color .2s}
+  footer a:hover{color:#5eead4}
+  .f-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8rem}
+
+  /* ---------- TOAST ---------- */
+  #toast{
+    position:fixed;bottom:26px;left:50%;transform:translate(-50%,120%);
+    background:#0b1a2b;color:#fff;padding:13px 22px;border-radius:12px;
+    font-size:.86rem;font-weight:600;box-shadow:var(--shadow-lg);
+    transition:transform .35s cubic-bezier(.2,.9,.3,1);z-index:100;
+  }
+  #toast.show{transform:translate(-50%,0)}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .mock{transform:none}
+    .features{grid-template-columns:repeat(2,1fr)}
+    .band{grid-template-columns:1fr;padding:38px 28px}
+    .plans{grid-template-columns:1fr;max-width:440px;margin:0 auto}
+    .f-grid{grid-template-columns:1fr 1fr;gap:30px}
+  }
+  @media(max-width:760px){
+    .nav-links{display:none}
+    .hamburger{display:grid;place-items:center}
+    .nav-links.open{
+      display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;
+      background:#fff;border-bottom:1px solid var(--line);padding:18px 20px;gap:16px;
+      box-shadow:var(--shadow);
+    }
+    .strip-grid{grid-template-columns:repeat(2,1fr);gap:26px}
+    .demo-grid{grid-template-columns:1fr}
+    .plist{border-right:none;border-bottom:1px solid var(--line);max-height:220px}
+    .pdetail{max-height:none;padding:20px}
+    section{padding:60px 0}
+  }
+  @media(max-width:520px){
+    .features{grid-template-columns:1fr}
+    .f-grid{grid-template-columns:1fr}
+    .cta{padding:44px 22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <span class="logo-mark">M</span>
+      MediRecord
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#abdm">ABDM</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#cta" class="btn btn-primary">Book a Demo</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span> ABDM-ready · DPDP compliant</span>
+      <h1>Cloud EMR/EHR built for <span>Indian clinics</span> and hospitals</h1>
+      <p class="lead">
+        Patient records, e-prescribing, billing and lab orders — all in one secure,
+        ABHA-linked workspace. Works on any device, even on a 4G connection.
+      </p>
+      <div class="hero-cta">
+        <a href="#demo" class="btn btn-primary">Try the live demo →</a>
+        <a href="#pricing" class="btn btn-ghost">See pricing</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>14,000+</b> doctors onboarded</div>
+        <div><b>₹2,499</b> starting per month</div>
+        <div><b>99.9%</b> uptime SLA</div>
+      </div>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar"><i></i><i></i><i></i><span>app.medirecord.in / dashboard</span></div>
+      <div class="mock-body">
+        <div class="mock-stats">
+          <div class="stat"><small>Today's OPD</small><b>48</b></div>
+          <div class="stat"><small>Records synced</small><b class="g">1,284</b></div>
+          <div class="stat"><small>Pending claims</small><b>07</b></div>
+        </div>
+        <div class="chart">
+          <div style="height:38%"></div>
+          <div style="height:62%"></div>
+          <div style="height:48%"></div>
+          <div style="height:80%"></div>
+          <div style="height:55%"></div>
+          <div style="height:92%"></div>
+          <div style="height:70%"></div>
+          <div style="height:44%"></div>
+        </div>
+        <div class="mock-row">
+          <div class="avatar" style="background:#0d9488">RK</div>
+          <div class="info"><b>Ramesh Kumar</b><small>42 · Type 2 Diabetes</small></div>
+          <span class="tag ok">Synced</span>
+        </div>
+        <div class="mock-row">
+          <div class="avatar" style="background:#0ea5e9">SP</div>
+          <div class="info"><b>Sunita Patel</b><small>35 · Hypertension</small></div>
+          <span class="tag ok">Synced</span>
+        </div>
+        <div class="mock-row">
+          <div class="avatar" style="background:#8b5cf6">AM</div>
+          <div class="info"><b>Arjun Mehta</b><small>58 · Follow-up due</small></div>
+          <span class="tag warn">Pending</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST STRIP ================= -->
+<div class="strip">
+  <div class="wrap strip-grid">
+    <div><b>14,000+</b><small>Doctors using the platform</small></div>
+    <div><b>370+</b><small>Cities covered</small></div>
+    <div><b>6.0 Cr+</b><small>Patient records managed</small></div>
+    <div><b>ISO 27001</b><small>Security certified</small></div>
+  </div>
+</div>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Everything in one place</div>
+      <h2>Built for how Indian clinics actually work</h2>
+      <p>From the first appointment to the final insurance claim — no switching between five different tools.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature reveal">
+        <div class="f-icon">📋</div>
+        <h3>Structured patient records</h3>
+        <p>Medical history, diagnoses, allergies and visit notes stored in a searchable timeline — not scattered PDFs.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="f-icon">💊</div>
+        <h3>Smart e-prescribing</h3>
+        <p>Drug interaction alerts, generic substitutes and printable prescriptions with your clinic branding.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="f-icon">🧾</div>
+        <h3>Billing &amp; RCM</h3>
+        <p>GST invoices, TPA insurance claims and payment tracking — with cashless workflow support via NHCX.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="f-icon">📅</div>
+        <h3>Appointments &amp; queue</h3>
+        <p>Online booking, SMS/WhatsApp reminders and a live token queue for the waiting room.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="f-icon">🎥</div>
+        <h3>Teleconsultation</h3>
+        <p>Built-in video consults with automatic record creation and digital prescription sharing.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="f-icon">🔒</div>
+        <h3>DPDP-grade security</h3>
+        <p>AES-256 encryption at rest and in transit, role-based access, MFA and full audit trails.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABDM BAND ================= -->
+<section id="abdm" style="padding-top:0">
+  <div class="wrap">
+    <div class="band reveal">
+      <div>
+        <h2>ABDM interoperability, out of the box</h2>
+        <p>
+          Your records shouldn't live in a silo. MediRecord links to ABHA IDs and exchanges data
+          using national standards — so patients carry their history wherever they go.
+        </p>
+        <ul>
+          <li>ABHA ID creation and linking at the point of care</li>
+          <li>HL7 FHIR R4 &amp; SNOMED-CT compliant data exchange</li>
+          <li>Consent-based health record sharing with audit logs</li>
+          <li>DPDP Act 2023 &amp; DPDP Rules 2025 aligned data governance</li>
+          <li>Onboarding support for the ABDM sandbox and M1/M2 milestones</li>
+        </ul>
+      </div>
+      <div class="band-card">
+        <h4>Platform status</h4>
+        <div class="kv"><span>ABDM software certification</span><b>M2 ✓</b></div>
+        <div class="kv"><span>FHIR version</span><b>R4</b></div>
+        <div class="kv"><span>Encryption</span><b>AES-256</b></div>
+        <div class="kv"><span>Data residency</span><b>India</b></div>
+        <div class="kv"><span>Backup frequency</span><b>Hourly</b></div>
+        <div class="kv"><span>Uptime (12-mo)</span><b>99.94%</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEMO ================= -->
+<section id="demo" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Try it yourself</div>
+      <h2>Interactive EMR preview</h2>
+      <p>Pick a patient on the left, review their chart, and add a clinical note. This is a front-end simulation — nothing is sent anywhere.</p>
+    </div>
+
+    <div class="demo-wrap reveal">
+      <div class="demo-top">
+        <div>
+          <h3>Patient Chart — Demo Clinic, Bengaluru</h3>
+          <small>Signed in as Dr. Ananya Rao · General Medicine</small>
+        </div>
+        <span class="tag ok">ABDM connected</span>
+      </div>
+
+      <div class="demo-grid">
+        <div class="plist" id="plist">
+          <div class="plist-label">Patients (3)</div>
+          <!-- injected by JS -->
+        </div>
+        <div class="pdetail" id="pdetail">
+          <!-- injected by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Transparent pricing</div>
+      <h2>Plans that scale with your practice</h2>
+      <p>No hidden implementation charges for standard onboarding. All prices in INR, exclusive of GST.</p>
+    </div>
+
+    <div class="toggle reveal">
+      <span>Monthly</span>
+      <button class="switch" id="billingSwitch" role="switch" aria-checked="false" aria-label="Toggle annual billing"></button>
+      <span>Annual</span>
+      <span class="save">Save ~17%</span>
+    </div>
+
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Clinic Starter</h3>
+        <div class="sub">For solo practitioners</div>
+        <div class="price">
+          <span class="amt" data-monthly="2,999" data-annual="2,499">₹2,999</span>
+          <span class="per">/month</span>
+        </div>
+        <div class="bill-note" data-note>Billed monthly</div>
+        <ul>
+          <li>1 doctor, 1 clinic location</li>
+          <li>Unlimited patient records</li>
+          <li>e-Prescribing &amp; printing</li>
+          <li>Appointment scheduling</li>
+          <li>ABHA ID linking</li>
+          <li>Email support (48 hrs)</li>
+        </ul>
+        <a href="#cta" class="btn btn-ghost">Start free trial</a>
+      </div>
+
+      <div class="plan pop reveal">
+        <h3>Polyclinic Growth</h3>
+        <div class="sub">For multi-doctor clinics</div>
+        <div class="price">
+          <span class="amt" data-monthly="9,999" data-annual="8,299">₹9,999</span>
+          <span class="per">/month</span>
+        </div>
+        <div class="bill-note" data-note>Billed monthly</div>
+        <ul>
+          <li>Up to 5 doctors, 2 locations</li>
+          <li>Everything in Starter</li>
+          <li>Billing, GST invoices &amp; TPA claims</li>
+          <li>Teleconsultation module</li>
+          <li>Lab &amp; pharmacy integration</li>
+          <li>WhatsApp reminders</li>
+          <li>Priority phone support</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary">Start free trial</a>
+      </div>
+
+      <div class="plan reveal">
+        <h3>Hospital Enterprise</h3>
+        <div class="sub">For nursing homes &amp; hospitals</div>
+        <div class="price">
+          <span class="amt">Custom</span>
+        </div>
+        <div class="bill-note">Priced per bed / per location</div>
+        <ul>
+          <li>Unlimited doctors &amp; locations</li>
+          <li>IPD, OT &amp; discharge workflows</li>
+          <li>Full HIS integration</li>
+          <li>HL7/FHIR API access</li>
+          <li>Dedicated account manager</li>
+          <li>On-site training &amp; 24×7 SLA</li>
+        </ul>
+        <a href="#cta" class="btn btn-ghost">Talk to sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Questions</div>
+      <h2>Frequently asked</h2>
+    </div>
+
+    <div class="faq">
+      <details class="reveal" open>
+        <summary>Do I need to install any software?</summary>
+        <p>No. MediRecord runs entirely in the browser and works on desktop, tablet and mobile. There is nothing to install or maintain on your machines.</p>
+      </details>
+      <details class="reveal">
+        <summary>Is my patient data stored in India?</summary>
+        <p>Yes. All data is stored in Indian data centres with AES-256 encryption at rest and TLS 1.3 in transit. Hourly encrypted backups are retained for 30 days.</p>
+      </details>
+      <details class="reveal">
+        <summary>How does ABDM integration work?</summary>
+        <p>You can create or link an ABHA ID directly from the patient registration screen. Records are then exchanged using HL7 FHIR R4, with consent captured and logged as required under the ABDM framework.</p>
+      </details>
+      <details class="reveal">
+        <summary>What happens if my internet goes down?</summary>
+        <p>The clinic app keeps a local encrypted cache of recent patient charts and allows read-only access plus note drafting offline. Everything syncs automatically once connectivity returns.</p>
+      </details>
+      <details class="reveal">
+        <summary>Can I migrate my existing records?</summary>
+        <p>Yes. We support bulk import from Excel/CSV and from most major EMR systems. Standard migration for up to 10,000 patient records is included in the Growth plan at no extra cost.</p>
+      </details>
+      <details class="reveal">
+        <summary>Is there a free trial?</summary>
+        <p>Yes — 14 days, full feature access, no credit card required. Your data carries over if you decide to subscribe.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section id="cta" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Ready to go paperless?</h2>
+      <p>Book a 20-minute walkthrough with our team. We'll set up a demo clinic with your own workflow and sample patients.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn btn-primary">Book a demo</a>
+        <a href="#" class="btn btn-ghost">Start 14-day free trial</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="logo"><span class="logo-mark">M</span> MediRecord</div>
+        <p>Cloud EMR/EHR and practice management software built for Indian healthcare providers.</p>
+      </div>
+      <div>
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#demo">Live Demo</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#abdm">ABDM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms of service</a></li>
+          <li><a href="#">DPDP compliance</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 MediRecord Technologies Pvt. Ltd. All rights reserved.</span>
+      <span>Made in India 🇮🇳</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast">Note saved</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- MOBILE NAV ---------------- */
+  var hamburger = document.getElementById("hamburger");
+  var navLinks = document.getElementById("navLinks");
+  hamburger.addEventListener("click", function () {
+    navLinks.classList.toggle("open");
+  });
+  navLinks.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") navLinks.classList.remove("open");
+  });
+
+  /* ---------------- DEMO DATA ---------------- */
+  var patients = [
+    {
+      id: "p1",
+      name: "Ramesh Kumar",
+      initials: "RK",
+      color: "#0d9488",
+      meta: "42 yrs · Male · OPD",
+      abha: "12-3456-7890-1234",
+      vitals: [
+        ["BP", "128/82 mmHg"],
+        ["Pulse", "76 bpm"],
+        ["Temp", "98.4 °F"],
+        ["SpO₂", "97%"]
+      ],
+      diagnosis: "Type 2 Diabetes Mellitus (E11.9)",
+      meds: [
+        "Metformin 500 mg — 1-0-1 after food",
+        "Atorvastatin 10 mg — 0-0-1",
+        "Telmisartan 40 mg — 1-0-0"
+      ],
+      notes: [
+        { by: "Dr. Ananya Rao", time: "Today, 10:20 AM", text: "HbA1c 7.4%. Continue metformin, review diet adherence in 3 months." },
+        { by: "Dr. Ananya Rao", time: "12 Nov 2026", text: "BP controlled. No hypoglycaemia episodes reported." }
+      ]
+    },
+    {
+      id: "p2",
+      name: "Sunita Patel",
+      initials: "SP",
+      color: "#0ea5e9",
+      meta: "35 yrs · Female · OPD",
+      abha: "98-7654-3210-5678",
+      vitals: [
+        ["BP", "146/94 mmHg"],
+        ["Pulse", "88 bpm"],
+        ["Temp", "98.6 °F"],
+        ["SpO₂", "98%"]
+      ],
+      diagnosis: "Essential Hypertension (I10)",
+      meds: [
+        "Amlodipine 5 mg — 1-0-0",
+        "Hydrochlorothiazide 12.5 mg — 1-0-0"
+      ],
+      notes: [
+        { by: "Dr. Ananya Rao", time: "Today, 11:05 AM", text: "BP still elevated. Advised salt restriction and 30 min daily walk. Review in 2 weeks." }
+      ]
+    },
+    {
+      id: "p3",
+      name: "Arjun Mehta",
+      initials: "AM",
+      color: "#8b5cf6",
+      meta: "58 yrs · Male · Follow-up",
+      abha: "45-6789-0123-9012",
+      vitals: [
+        ["BP", "134/86 mmHg"],
+        ["Pulse", "72 bpm"],
+        ["Temp", "98.1 °F"],
+        ["SpO₂", "96%"]
+      ],
+      diagnosis: "Chronic Obstructive Pulmonary Disease (J44.9)",
+      meds: [
+        "Formoterol + Budesonide inhaler — 2 puffs BD",
+        "Tiotropium 18 mcg — 1 puff OD"
+      ],
+      notes: [
+        { by: "Dr. Ananya Rao", time: "08 Nov 2026", text: "Spirometry shows moderate obstruction. Inhaler technique reviewed and corrected." }
+      ]
+    }
+  ];
+
+  var activeId = patients[0].id;
+
+  /* ---------------- HELPERS ---------------- */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  var listEl = document.getElementById("plist");
+  var detailEl = document.getElementById("pdetail");
+
+  /* ---------------- RENDER LIST ---------------- */
+  function renderList() {
+    var html = '<div class="plist-label">Patients (' + patients.length + ')</div>';
+    patients.forEach(function (p) {
+      html +=
+        '<button class="p-item' + (p.id === activeId ? " active" : "") + '" data-id="' + p.id + '">' +
+          '<span class="avatar" style="background:' + p.color + '">' + escapeHtml(p.initials) + '</span>' +
+          '<span class="info"><b>' + escapeHtml(p.name) + '</b><small>' + escapeHtml(p.meta) + '</small></span>' +
+        '</button>';
+    });
+    listEl.innerHTML = html;
+  }
+
+  /* ---------------- RENDER DETAIL ---------------- */
+  function renderDetail() {
+    var p = patients.filter(function (x) { return x.id === activeId; })[0];
+    if (!p) return;
+
+    var vitalsHtml = p.vitals.map(function (v) {
+      return '<div class="vital"><small>' + escapeHtml(v[0]) + '</small><b>' + escapeHtml(v[1]) + '</b></div>';
+    }).join("");
+
+    var medsHtml = p.meds.map(function (m) {
+      return '<div class="med">' + escapeHtml(m) + '</div>';
+    }).join("");
+
+    var notesHtml = p.notes.map(function (n) {
+      return '<div class="note"><small>' + escapeHtml(n.by) + ' · ' + escapeHtml(n.time) + '</small><p>' + escapeHtml(n.text) + '</p></div>';
+    }).join("");
+
+    detailEl.innerHTML =
+      '<div class="pdetail-head">' +
+        '<span class="avatar" style="background:' + p.color + '">' + escapeHtml(p.initials) + '</span>' +
+        '<div>' +
+          '<h4>' + escapeHtml(p.name) + '</h4>' +
+          '<small>' + escapeHtml(p.meta) + '</small>' +
+          '<div class="abha">ABHA ' + escapeHtml(p.abha) + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="block">' +
+        '<div class="block-title">Vitals</div>' +
+        '<div class="vitals">' + vitalsHtml + '</div>' +
+      '</div>' +
+
+      '<div class="block">' +
+        '<div class="block-title">Diagnosis</div>' +
+        '<div class="dx">' + escapeHtml(p.diagnosis) + '</div>' +
+      '</div>' +
+
+      '<div class="block">' +
+        '<div class="block-title">Current medications</div>' +
+        medsHtml +
+      '</div>' +
+
+      '<div class="block">' +
+        '<div class="block-title">Clinical notes (' + p.notes.length + ')</div>' +
+        notesHtml +
+        '<form class="note-form" id="noteForm">' +
+          '<textarea id="noteInput" placeholder="Add a clinical note for ' + escapeHtml(p.name) + '..." rows="1"></textarea>' +
+          '<button type="submit">Save note</button>' +
+        '</form>' +
+      '</div>';
+
+    var form = document.getElementById("noteForm");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = document.getElementById("noteInput");
+      var text = input.value.trim();
+      if (!text) {
+        input.focus();
+        return;
+      }
+      p.notes.unshift({
+        by: "You (Demo)",
+        time: "Just now",
+        text: text
+      });
+      renderDetail();
+      showToast("Note saved to chart");
+    });
+  }
+
+  /* ---------------- TOAST ---------------- */
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      t.classList.remove("show");
+    }, 2200);
+  }
+
+  /* ---------------- LIST INTERACTION ---------------- */
+  listEl.addEventListener("click", function (e) {
+    var btn = e.target.closest(".p-item");
+    if (!btn) return;
+    activeId = btn.getAttribute("data-id");
+    renderList();
+    renderDetail();
+  });
+
+  /* ---------------- PRICING TOGGLE ---------------- */
+  var billingSwitch = document.getElementById("billingSwitch");
+  var isAnnual = false;
+
+  function updatePricing() {
+    var amts = document.querySelectorAll(".amt[data-monthly]");
+    amts.forEach(function (el) {
+      var val = isAnnual ? el.getAttribute("data-annual") : el.getAttribute("data-monthly");
+      el.textContent = "₹" + val;
+    });
+    document.querySelectorAll("[data-note]").forEach(function (el) {
+      el.textContent = isAnnual ? "Billed annually · save 17%" : "Billed monthly";
+    });
+    billingSwitch.classList.toggle("on", isAnnual);
+    billingSwitch.setAttribute("aria-checked", String(isAnnual));
+  }
+
+  billingSwitch.addEventListener("click", function () {
+    isAnnual = !isAnnual;
+    updatePricing();
+  });
+
+  /* ---------------- SCROLL REVEAL ---------------- */
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    document.querySelectorAll(".reveal").forEach(function (el, i) {
+      el.style.transitionDelay = (i % 4) * 60 + "ms";
+      observer.observe(el);
+    });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) {
+      el.classList.add("in");
+    });
+  }
+
+  /* ---------------- INIT ---------------- */
+  renderList();
+  renderDetail();
+  updatePricing();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "MediRecord",
+  "description": "ABDM-ready EMR/EHR Android app for Indian clinics and hospitals. Patient charts, vitals, smart e-prescribing, live token queue, GST billing, and offline DPDP-aligned record keeping.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
